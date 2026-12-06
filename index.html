@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker | Finance Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+        <aside class="sidebar">
+            <h2>FinTrack<span>.</span></h2>
+            <p class="menu-title">MENU</p>
+            <a href="#" class="active">▦ Dashboard</a>
+            <a href="#transactions">↔ Transactions</a>
+            <div class="sidebar-bottom">
+                <p>Personal Finance Manager</p>
+                <small>Manage your money smarter.</small>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <div>
+                    <p class="welcome">WELCOME BACK</p>
+                    <h1>Financial Overview</h1>
+                    <p class="subtitle">Track your income and expenses easily.</p>
+                </div>
+                <div class="date" id="today"></div>
+            </header>
+
+            <section class="summary">
+                <div class="summary-card balance">
+                    <p>Total Balance</p>
+                    <h2 id="balance">₹0.00</h2>
+                    <span>Your available money</span>
+                </div>
+
+                <div class="summary-card">
+                    <p>Total Income</p>
+                    <h2 class="green" id="income">₹0.00</h2>
+                    <span>Money received</span>
+                </div>
+
+                <div class="summary-card">
+                    <p>Total Expenses</p>
+                    <h2 class="red" id="expense">₹0.00</h2>
+                    <span>Money spent</span>
+                </div>
+            </section>
+
+            <section class="content-grid">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h2>Add Transaction</h2>
+                        <span>+</span>
+                    </div>
+
+                    <form id="transactionForm">
+                        <label>Transaction Title</label>
+                        <input type="text" id="title"
+                            placeholder="e.g. Shopping" required>
+
+                        <label>Amount (₹)</label>
+                        <input type="number" id="amount"
+                            placeholder="Enter amount" min="0.01"
+                            step="0.01" required>
+
+                        <label>Transaction Type</label>
+                        <select id="type">
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+
+                        <label>Category</label>
+                        <select id="category">
+                            <option>Salary</option>
+                            <option>Food</option>
+                            <option>Shopping</option>
+                            <option>Travel</option>
+                            <option>Education</option>
+                            <option>Entertainment</option>
+                            <option>Other</option>
+                        </select>
+
+                        <button type="submit">+ Add Transaction</button>
+                    </form>
+                </div>
+
+                <div class="panel transactions" id="transactions">
+                    <div class="panel-heading">
+                        <h2>Recent Transactions</h2>
+                        <span class="recent-label">History</span>
+                    </div>
+
+                    <div id="transactionList">
+                        <div class="empty">
+                            <div>💳</div>
+                            <h3>No transactions yet</h3>
+                            <p>Add your first transaction to get started.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <footer>
+                <p>© 2026 FinTrack. Manage your money wisely.</p>
+            </footer>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
